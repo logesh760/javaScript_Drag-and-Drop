@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <div id="left">
+            <div class="list" draggable="true">list 1</div>
+             <div class="list" draggable="true">list 2</div>
+              <div class="list" draggable="true">list 3</div>
+               <div class="list" draggable="true">list 4</div>
+        </div>
+        <div id="right"></div>
+    </div>
+
+    <script>
+
+        let lists = document.getElementsByClassName('list');
+        let leftBox = document.getElementById('left');
+        let rightBox = document.getElementById('right');
+
+        for(list of lists){
+
+            list.addEventListener('dragstart',(e)=>{
+                let select = e.target;
+
+                rightBox.addEventListener('dragover',(e)=>{
+                    e.preventDefault();
+                })
+                rightBox.addEventListener('drop',(e)=>{
+
+                    rightBox.appendChild(select);
+                    select=null;
+                })
+
+                leftBox.addEventListener('dragover',(e)=>{
+
+                    e.preventDefault();
+                })
+                leftBox.addEventListener('drop',(e)=>{
+                    leftBox.appendChild(select);
+                    select=null;
+                })
+                
+               
+
+            })
+        }
+            </script>
+    
+</body>
+</html>
